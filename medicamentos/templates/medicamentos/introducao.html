@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bem-vindo ao MediCheck</title>
+    <link rel="stylesheet" href="{% static 'medicamentos/app.css' %}">
+</head>
+<body>
+    <main class="app">
+        <div class="brand">
+            <img src="{% static 'medicamentos/medicheck-logo.png' %}"
+                 alt="">
+            <div>Medi<span>Check</span></div>
+        </div>
+
+        <section class="center-screen">
+            <div class="panel">
+                <div class="info-icon" style="width:54px;height:54px;font-size:26px">
+                    ✓
+                </div>
+
+                <h1>Verifique. Confie. Proteja a sua saúde.</h1>
+
+                <p class="muted">
+                    O MediCheck permite consultar informações associadas
+                    ao identificador de um medicamento através do código
+                    da embalagem.
+                </p>
+
+                <div class="info-row">
+                    <div class="info-icon">⌕</div>
+                    <div>
+                        <h2>Verifique o identificador</h2>
+                        <p>Leia um QR Code ou introduza o código manualmente.</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon">盾</div>
+                    <div>
+                        <h2>Compreenda o resultado</h2>
+                        <p>
+                            Consulte os dados encontrados e saiba quando
+                            é necessária uma verificação adicional.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="footnote">
+                Caro consumidor, tenha em conta que um código não encontrado também não prova, por si só,
+                que o produto seja de consumo proibido, mas, a fonte para o nosso resultado vem de um orgão regulador nacional confiável.
+            </p>
+                </p>
+
+                <div class="actions">
+                    <button class="primary-btn" id="continuar">
+                        Eu entendi <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("continuar").addEventListener("click", () => {
+            localStorage.setItem("medicheckIntroVista", "sim");
+            window.location.href = "/inicio/";
+        });
+    </script>
+</body>
+</html>

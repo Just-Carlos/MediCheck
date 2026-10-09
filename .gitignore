@@ -1,0 +1,16 @@
+
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Base de dados local
+db.sqlite3
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+
+# Ficheiros do editor
+.vscode/

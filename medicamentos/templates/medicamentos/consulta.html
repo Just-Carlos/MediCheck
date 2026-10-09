@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102B46">
+    <title>MediCheck | Verificar medicamento</title>
+
+<style>
+    
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #102b46;
+    --green: #087e58;
+    --green-light: #e7f8ef;
+    --background: #f5f7fa;
+    --text: #172b3d;
+    --muted: #718096;
+    --border: #e4eaf0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Segoe UI",
+        sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #e4f5ed 0%,
+            transparent 48%
+        ),
+        var(--background);
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    animation: page-enter 0.55s ease-out both;
+}
+
+header {
+    background: rgba(16, 43, 70, 0.97);
+    color: white;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 4px 22px #102b4610;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+}
+
+.logo span {
+    color: #42d99a;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #d4e1ec;
+    font-size: 14px;
+    letter-spacing: 0.1px;
+}
+
+main {
+    width: min(100% - 32px, 460px);
+    margin: 42px auto;
+    flex: 1;
+    animation: card-enter 0.65s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(225, 234, 241, 0.9);
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow:
+        0 20px 60px #102b460a,
+        0 3px 10px #102b4605;
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.symbol {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #e2f8ee;
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px #087e580d;
+    animation: icon-enter 0.6s 0.12s ease-out both;
+}
+
+h1 {
+    font-size: clamp(24px, 6vw, 29px);
+    line-height: 1.2;
+    letter-spacing: -0.9px;
+    font-weight: 750;
+    margin: 22px 0 10px;
+}
+
+.description {
+    color: #68798b;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin: 26px 0 9px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 15px 16px;
+    border: 1px solid #d5dee7;
+    border-radius: 14px;
+    background: #fbfcfd;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease,
+        transform 0.22s ease;
+}
+
+input::placeholder {
+    color: #9aa7b4;
+}
+
+input:focus {
+    background: white;
+    border-color: #169568;
+    box-shadow: 0 0 0 4px #16956818;
+}
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--green);
+    color: white;
+    padding: 15px 18px;
+    margin-top: 14px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 5px 12px #087e581c;
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    background: #066747;
+    box-shadow: 0 8px 18px #087e5826;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.985);
+    box-shadow: 0 2px 6px #087e5815;
+}
+
+button:focus-visible {
+    outline: 3px solid #45c995;
+    outline-offset: 3px;
+}
+
+.result {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    animation: result-enter 0.42s ease-out both;
+}
+
+.result p {
+    margin-bottom: 0;
+}
+
+.reconhecido {
+    background: #eaf8f0;
+    border: 1px solid #c3ead2;
+    color: #185c3d;
+}
+
+.nao_encontrado,
+.suspenso,
+.sinalizado {
+    background: #fff2ef;
+    border: 1px solid #f5d1ca;
+    color: #8b342c;
+}
+
+.vazio {
+    background: #fff8e7;
+    border: 1px solid #f0e0b4;
+    color: #795a13;
+}
+
+.details {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #cfe5d7;
+}
+
+.details p {
+    margin: 9px 0;
+}
+
+.details strong {
+    font-weight: 650;
+}
+
+.notice {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+footer {
+    text-align: center;
+    color: #8592a0;
+    font-size: 12px;
+    padding: 22px 16px;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes icon-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes result-enter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 22px 16px;
+    }
+
+    main {
+        width: calc(100% - 28px);
+        margin: 26px auto;
+    }
+
+    .card {
+        padding: 23px 20px;
+        border-radius: 23px;
+    }
+
+    h1 {
+        margin-top: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">Medi<span>Check</span></div>
+        <p>Verifique. Confie. Proteja a sua saúde.</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <div class="symbol">✓</div>
+
+            <h1>Verificar medicamento</h1>
+
+            <p class="description">
+                Por favor, introduza o identificador presente na embalagem
+                para consultar a informação registada no MediCheck.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label for="codigo">Código do identificador</label>
+
+                <input
+                    type="text"
+                    id="codigo"
+                    name="codigo"
+                    placeholder="Ex.: MEDI-DEMO-2344"
+                    value="{{ codigo }}"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Verificar identificador</button>
+            </form>
+
+            {% if mensagem %}
+                <div class="result {{ resultado }}" role="status">
+                    <strong>
+                        {% if resultado == "reconhecido" %}
+                            ✓ Informação encontrada
+                        {% elif resultado == "nao_encontrado" %}
+                            Identificador não encontrado
+                        {% elif resultado == "suspenso" %}
+                            Identificador suspenso
+                        {% elif resultado == "sinalizado" %}
+                            Verificação adicional necessária
+                        {% else %}
+                            Atenção
+                        {% endif %}
+                    </strong>
+
+                    <p>{{ mensagem }}</p>
+
+                    {% if resultado == "reconhecido" %}
+                        <div class="details">
+                            <p>
+                                <strong>Medicamento:</strong>
+                                {{ identificador.lote.medicamento.nome }}
+                            </p>
+                            <p>
+                                <strong>Fabricante:</strong>
+                                {{ identificador.lote.medicamento.fabricante }}
+                            </p>
+                            <p>
+                                <strong>Lote:</strong>
+                                {{ identificador.lote.codigo_lote }}
+                            </p>
+                            <p>
+                                <strong>Validade:</strong>
+                                {{ identificador.lote.data_validade|date:"d/m/Y" }}
+                            </p>
+                            <p>
+                                <strong>Estado do identificador:</strong>
+                                {{ identificador.get_estado_display }}
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <p class="notice">
+                Este resultado consulta os registos disponíveis na
+                base de dados.
+                Caro consumidor, tenha em conta que um código não encontrado também não prova, por si só,
+                que o produto seja de consumo proibido, mas, a fonte para o nosso resultado vem de um orgão regulador nacional confiável.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        MediCheck 
+    </footer>
+</body>
+</html>

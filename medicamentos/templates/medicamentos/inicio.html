@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fa">
+    <title>MediCheck | Início</title>
+    <link rel="stylesheet" href="{% static 'medicamentos/app.css' %}">
+</head>
+<body>
+    <main class="app">
+        <div class="brand">
+            <img src="{% static 'medicamentos/medicheck-logo.png' %}"
+                 alt="Logótipo MediCheck">
+            <div>Medi<span>Check</span></div>
+        </div>
+
+        <section class="center-screen">
+            <div style="width:100%">
+                <img
+            src="{% static 'medicamentos/medicheck-logo.png' %}"
+            alt="Logotipo MediCheck"
+            style="
+                width: 125px;
+                height: 125px;
+                object-fit: contain;
+                display: block;
+                margin: 0 auto 22px;
+                animation: logo-in 700ms ease-out both; ">
+                <p class="muted" style="margin-bottom:0">
+                    Bem-vindo ao MediCheck
+                </p>
+
+                <h1 style="margin-top:10px">
+                    Como quer verificar<br>o seu medicamento?
+                </h1>
+
+                <p class="muted">
+                    Escolha por favor, uma das opções para consultar o identificador
+                    presente na embalagem.
+                </p>
+
+                <div class="actions">
+                    <a class="primary-btn" href="/escanear/">
+                        <span aria-hidden="true">▦</span>
+                        Escanear identificador
+                    </a>
+
+                    <a class="secondary-btn" href="/consultar/">
+                        <span aria-hidden="true">⌨</span>
+                        Introduzir código
+                    </a>
+                </div>
+
+                <p class="footnote">
+                    MediCheck<br>
+                    Verifique. Confie. Proteja a sua saúde.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

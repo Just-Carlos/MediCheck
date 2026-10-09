@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MediCheck | Escanear</title>
+    <link rel="stylesheet" href="{% static 'medicamentos/app.css' %}">
+</head>
+<body>
+    <main class="app">
+        <a class="back-link" href="/inicio/">← Voltar ao início</a>
+
+        <div class="brand">
+            <img src="{% static 'medicamentos/medicheck-logo.png' %}"
+                 alt="">
+            <div>Medi<span>Check</span></div>
+        </div>
+
+        <section class="center-screen">
+            <div style="width:100%">
+                <h1>Escanear identificador</h1>
+
+                <p class="muted">
+                    Por favor, posicione o QR Code da embalagem dentro da área
+                    de leitura.
+                </p>
+
+                <div class="camera-box">
+                    <div>
+                        <span aria-hidden="true">▦</span>
+                        <p><strong>A câmara será activada aqui</strong></p>
+                        <p class="muted">
+                            Precisamos de integrar o leitor de QR Code
+                            para começar a ler identificadores.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="secondary-btn" href="/consultar/">
+                        Introduzir código manualmente
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
